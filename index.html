@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>DARKSIDE — The Other Side of Fame</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #090909;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 24px 7%;
+      border-bottom: 1px solid #252525;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .logo span {
+      color: #e33b43;
+    }
+
+    .hero {
+      max-width: 850px;
+      margin: 130px auto 0;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .tag {
+      color: #e33b43;
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(42px, 9vw, 78px);
+      margin: 24px 0;
+      letter-spacing: -3px;
+    }
+
+    h1 span {
+      color: #e33b43;
+    }
+
+    .description {
+      color: #999;
+      line-height: 1.7;
+      max-width: 550px;
+      margin: 0 auto 35px;
+      font-size: 15px;
+    }
+
+    .search {
+      display: flex;
+      max-width: 600px;
+      margin: auto;
+      background: #171717;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      padding: 15px;
+      font-size: 14px;
+    }
+
+    .search button {
+      background: #e33b43;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      padding: 0 22px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      color: #555;
+      padding: 100px 20px 30px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .hero {
+        margin-top: 85px;
+      }
+
+      .search button {
+        padding: 0 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">DARK<span>SIDE</span></div>
+    <div style="color:#999;font-size:12px;">THE OTHER SIDE OF FAME</div>
+  </header>
+
+  <main class="hero">
+    <div class="tag">BEYOND THE SPOTLIGHT</div>
+
+    <h1>EVERY STORY<br>HAS TWO <span>SIDES.</span></h1>
+
+    <p class="description">
+      Discover the stories behind the fame.
+      Explore biographies, achievements,
+      influence and documented controversies
+      of notable people.
+    </p>
+
+    <div class="search">
+      <input
+        type="text"
+        placeholder="Search for a person..."
+        aria-label="Search for a person"
+      >
+      <button type="button">SEARCH</button>
+    </div>
+  </main>
+
+  <footer>
+    DARKSIDE © 2026 — THE OTHER SIDE OF FAME
+  </footer>
+
+</body>
+</html>
