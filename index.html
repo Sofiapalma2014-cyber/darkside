@@ -2,154 +2,437 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <title>DARKSIDE — The Other Side of Fame</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>DARKSIDE — Beyond the Spotlight</title>
 
-    body {
-      background: #090909;
-      color: #f5f5f5;
-      font-family: Arial, sans-serif;
-      min-height: 100vh;
-    }
+<style>
+:root {
+  --bg: #090909;
+  --panel: #141414;
+  --border: #292929;
+  --red: #df4148;
+  --white: #f5f5f5;
+  --muted: #929292;
+}
 
-    header {
-      padding: 24px 7%;
-      border-bottom: 1px solid #252525;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    .logo {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: 3px;
-    }
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
 
-    .logo span {
-      color: #e33b43;
-    }
+button, input {
+  font: inherit;
+}
 
-    .hero {
-      max-width: 850px;
-      margin: 130px auto 0;
-      padding: 25px;
-      text-align: center;
-    }
+header {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
 
-    .tag {
-      color: #e33b43;
-      letter-spacing: 4px;
-      font-size: 11px;
-      font-weight: bold;
-    }
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
 
-    h1 {
-      font-size: clamp(42px, 9vw, 78px);
-      margin: 24px 0;
-      letter-spacing: -3px;
-    }
+.logo span {
+  color: var(--red);
+}
 
-    h1 span {
-      color: #e33b43;
-    }
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
 
-    .description {
-      color: #999;
-      line-height: 1.7;
-      max-width: 550px;
-      margin: 0 auto 35px;
-      font-size: 15px;
-    }
+nav {
+  display: flex;
+  gap: 25px;
+}
 
-    .search {
-      display: flex;
-      max-width: 600px;
-      margin: auto;
-      background: #171717;
-      border: 1px solid #333;
-      border-radius: 8px;
-      padding: 6px;
-    }
+nav a {
+  text-decoration: none;
+  color: #aaa;
+  font-size: 13px;
+  transition: color .2s;
+}
 
-    .search input {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: white;
-      padding: 15px;
-      font-size: 14px;
-    }
+nav a:hover {
+  color: white;
+}
 
-    .search button {
-      background: #e33b43;
-      border: none;
-      color: white;
-      border-radius: 5px;
-      padding: 0 22px;
-      font-weight: bold;
-    }
+.lang {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: white;
+  padding: 9px 13px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
 
-    footer {
-      text-align: center;
-      color: #555;
-      padding: 100px 20px 30px;
-      font-size: 12px;
-    }
+.hero {
+  text-align: center;
+  padding: 125px 20px 105px;
+  max-width: 1000px;
+  margin: auto;
+}
 
-    @media (max-width: 500px) {
-      .hero {
-        margin-top: 85px;
-      }
+.tag {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 5px;
+}
 
-      .search button {
-        padding: 0 13px;
-      }
-    }
-  </style>
+h1 {
+  font-size: clamp(43px, 8vw, 82px);
+  line-height: 1.05;
+  letter-spacing: -4px;
+  margin: 35px 0 25px;
+}
+
+h1 span {
+  color: var(--red);
+}
+
+.description {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 590px;
+  margin: 0 auto 38px;
+}
+
+.search {
+  max-width: 650px;
+  margin: auto;
+  display: flex;
+  padding: 6px;
+  background: #151515;
+  border: 1px solid #363636;
+  border-radius: 7px;
+}
+
+.search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  padding: 17px;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.search button {
+  background: var(--red);
+  border: none;
+  color: white;
+  font-weight: bold;
+  padding: 0 24px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.search button:hover {
+  background: #bd3038;
+}
+
+.section {
+  max-width: 1100px;
+  padding: 0 25px;
+  margin: 0 auto 100px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: 23px;
+}
+
+.section-heading span {
+  color: var(--red);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 28px 22px;
+  border-radius: 7px;
+  transition: border-color .2s, transform .2s;
+}
+
+.card:hover {
+  border-color: var(--red);
+  transform: translateY(-3px);
+}
+
+.card-number {
+  color: var(--red);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.manifesto {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 65px 20px;
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.manifesto h2 {
+  font-size: clamp(25px, 5vw, 42px);
+  margin-bottom: 18px;
+}
+
+.manifesto p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 620px;
+  margin: auto;
+  font-size: 14px;
+}
+
+footer {
+  padding: 30px 7%;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #666;
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+
+@media(max-width: 650px) {
+  header {
+    padding: 0 18px;
+    height: 72px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .hero {
+    padding: 100px 18px 85px;
+  }
+
+  h1 {
+    letter-spacing: -2px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    margin-bottom: 75px;
+  }
+
+  footer {
+    text-align: center;
+    justify-content: center;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <div class="logo">DARK<span>SIDE</span></div>
-    <div style="color:#999;font-size:12px;">THE OTHER SIDE OF FAME</div>
-  </header>
+<header>
+  <div class="logo">DARK<span>SIDE</span></div>
 
-  <main class="hero">
-    <div class="tag">BEYOND THE SPOTLIGHT</div>
+  <div class="header-right">
+    <nav>
+      <a href="#about" data-ru="О проекте" data-en="About">О проекте</a>
+      <a href="#categories" data-ru="Категории" data-en="Categories">Категории</a>
+    </nav>
 
-    <h1>EVERY STORY<br>HAS TWO <span>SIDES.</span></h1>
+    <button class="lang" onclick="toggleLanguage()">
+      EN / RU
+    </button>
+  </div>
+</header>
 
-    <p class="description">
-      Discover the stories behind the fame.
-      Explore biographies, achievements,
-      influence and documented controversies
-      of notable people.
-    </p>
+<main>
 
-    <div class="search">
-      <input
-        type="text"
-        placeholder="Search for a person..."
-        aria-label="Search for a person"
-      >
-      <button type="button">SEARCH</button>
-    </div>
-  </main>
+<section class="hero">
+  <div class="tag" data-ru="ЗА ПРЕДЕЛАМИ СЛАВЫ"
+       data-en="BEYOND THE SPOTLIGHT">
+    ЗА ПРЕДЕЛАМИ СЛАВЫ
+  </div>
 
-  <footer>
-    DARKSIDE © 2026 — THE OTHER SIDE OF FAME
-  </footer>
+  <h1>
+    <span data-ru="У КАЖДОЙ ИСТОРИИ"
+          data-en="EVERY STORY">
+      У КАЖДОЙ ИСТОРИИ
+    </span>
+    <br>
+    <span data-ru="ЕСТЬ ДВЕ СТОРОНЫ."
+          data-en="HAS TWO SIDES.">
+      ЕСТЬ ДВЕ СТОРОНЫ.
+    </span>
+  </h1>
+
+  <p class="description"
+     data-ru="За известностью скрываются истории, о которых говорят не так часто. Исследуй биографии, достижения, влияние и документально подтверждённые противоречия известных людей."
+     data-en="Behind fame are stories that are rarely told. Explore biographies, achievements, influence and documented controversies of notable people.">
+    За известностью скрываются истории, о которых говорят не так часто. Исследуй биографии, достижения, влияние и документально подтверждённые противоречия известных людей.
+  </p>
+
+  <div class="search">
+    <input type="text"
+      placeholder="Поиск человека..."
+      data-placeholder-ru="Поиск человека..."
+      data-placeholder-en="Search for a person..."
+      id="searchInput">
+
+    <button type="button"
+      data-ru="ПОИСК"
+      data-en="SEARCH">
+      ПОИСК
+    </button>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-heading">
+    <h2 data-ru="Исследуй разные стороны"
+        data-en="Explore different sides">
+      Исследуй разные стороны
+    </h2>
+    <span>01 — 03</span>
+  </div>
+
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-number">01 / BIOGRAPHY</div>
+      <h3 data-ru="Биографии" data-en="Biographies">
+        Биографии
+      </h3>
+      <p data-ru="История жизни, карьера и путь к известности."
+         data-en="Life stories, careers and the path to fame.">
+        История жизни, карьера и путь к известности.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-number">02 / ACHIEVEMENTS</div>
+      <h3 data-ru="Достижения" data-en="Achievements">
+        Достижения
+      </h3>
+      <p data-ru="Награды, проекты, открытия и влияние на мир."
+         data-en="Awards, projects, discoveries and influence on the world.">
+        Награды, проекты, открытия и влияние на мир.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-number">03 / DARKSIDE</div>
+      <h3 data-ru="Тёмная сторона" data-en="The Dark Side">
+        Тёмная сторона
+      </h3>
+      <p data-ru="Споры, скандалы и подтверждённые факты с источниками."
+         data-en="Controversies, scandals and verified facts with sources.">
+        Споры, скандалы и подтверждённые факты с источниками.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section class="manifesto" id="about">
+  <h2 data-ru="Слава — это не вся история."
+      data-en="Fame is not the whole story.">
+    Слава — это не вся история.
+  </h2>
+
+  <p data-ru="DARKSIDE — независимая информационная платформа, которая стремится показывать разные стороны публичных личностей, отделяя факты от мнений и неподтверждённых утверждений."
+     data-en="DARKSIDE is an independent information platform exploring different sides of public figures, separating facts from opinions and unverified claims.">
+    DARKSIDE — независимая информационная платформа, которая стремится показывать разные стороны публичных личностей, отделяя факты от мнений и неподтверждённых утверждений.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div>DARKSIDE © 2026</div>
+  <div data-ru="Факты. Источники. Разные стороны."
+       data-en="Facts. Sources. Different sides.">
+    Факты. Источники. Разные стороны.
+  </div>
+</footer>
+
+<script>
+let currentLanguage = "ru";
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "ru" ? "en" : "ru";
+
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-ru]").forEach(element => {
+    element.textContent = element.dataset[currentLanguage];
+  });
+
+  document.querySelectorAll("[data-placeholder-ru]").forEach(element => {
+    element.placeholder = element.dataset[
+      "placeholder" + currentLanguage.toUpperCase()
+    ];
+  });
+}
+</script>
 
 </body>
 </html>
