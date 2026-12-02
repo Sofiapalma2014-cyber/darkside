@@ -414,6 +414,7 @@ footer {
   </div>
 </footer>
 
+
 <script>
 let currentLanguage = "ru";
 
@@ -427,12 +428,131 @@ function toggleLanguage() {
   });
 
   document.querySelectorAll("[data-placeholder-ru]").forEach(element => {
-    element.placeholder = element.dataset[
-      "placeholder" + currentLanguage.toUpperCase()
-    ];
+    element.placeholder =
+      element.dataset["placeholder" + (currentLanguage === "ru" ? "Ru" : "En")];
   });
 }
+
+// Создаём область результатов
+const searchBox = document.querySelector(".search");
+
+const results = document.createElement("div");
+results.id = "searchResults";
+results.style.cssText =
+  "max-width:650px;margin:25px auto;text-align:left;";
+
+searchBox.insertAdjacentElement("afterend", results);
+
+// Поиск через Wikipedia API
+async function searchPeople() {
+  const input = document.getElementById("searchInput");
+  const query = input.value.trim();
+
+  if (!query) {
+    results.textContent = currentLanguage === "ru"
+      ? "Введите имя человека."
+      : "Enter a person's name.";
+    return;
+  }
+
+  results.textContent = currentLanguage === "ru"
+    ? "Ищем информацию..."
+    : "Searching...";
+
+  const language = currentLanguage;
+
+  const url =
+    "https://" + language +
+    ".wikipedia.org/w/api.php?action=query&list=search&srsearch=" +
+    encodeURIComponent(query) +
+    "&format=json&origin=*&utf8=1&srlimit=5";
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) throw new Error("Network error");
+
+    const data = await response.json();
+    const people = data.query.search;
+
+    results.innerHTML = "";
+
+    if (people.length === 0) {
+      results.textContent = language === "ru"
+        ? "Ничего не найдено. Проверьте написание имени."
+        : "No results found. Check the spelling.";
+      return;
+    }
+
+    const heading = document.createElement("h2");
+    heading.textContent = language === "ru"
+      ? "Результаты поиска"
+      : "Search results";
+
+    heading.style.cssText =
+      "font-size:20px;margin-bottom:18px;";
+
+    results.appendChild(heading);
+
+    people.forEach(person => {
+      const card = document.createElement("article");
+
+      card.style.cssText =
+        "background:#141414;border:1px solid #292929;" +
+        "padding:20px;margin-bottom:12px;border-radius:7px;";
+
+      const title = document.createElement("h3");
+      title.textContent = person.title;
+      title.style.cssText =
+        "font-size:18px;margin-bottom:10px;color:#df4148;";
+
+      const description = document.createElement("p");
+      description.textContent =
+        person.snippet.replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+
+      description.style.cssText =
+        "font-size:13px;color:#aaa;line-height:1.7;margin-bottom:15px;";
+
+      const link = document.createElement("a");
+      link.textContent = language === "ru"
+        ? "Читать статью →"
+        : "Read article →";
+
+      link.href =
+        "https://" + language +
+        ".wikipedia.org/wiki/" +
+        encodeURIComponent(person.title.replace(/ /g, "_"));
+
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.style.cssText =
+        "color:#df4148;text-decoration:none;font-size:13px;";
+
+      card.appendChild(title);
+      card.appendChild(description);
+      card.appendChild(link);
+
+      results.appendChild(card);
+    });
+
+  } catch (error) {
+    results.textContent = language === "ru"
+      ? "Не удалось выполнить поиск. Проверьте интернет и попробуйте ещё раз."
+      : "Search failed. Check your internet connection and try again.";
+  }
+}
+
+// Нажатие на кнопку
+document.querySelector(".search button")
+  .addEventListener("click", searchPeople);
+
+// Поиск через клавиатуру
+document.getElementById("searchInput")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") searchPeople();
+  });
 </script>
+
 
 </body>
 </html>
